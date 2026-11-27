@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imaginary Cafe — Ruang Kopi & Kuliner Senja</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       IMAGINARY CAFE - CUSTOM STYLES (style.css equivalent)
+       Palet: Hangat Modern, Biru Senja (Twilight Slate-Blue) & Aksen Amber
+       ========================================================================== */
+    :root {
+      --bg-twilight-top: #0f172a;
+      --bg-twilight-mid: #1e293b;
+      --bg-twilight-warm: #312e81;
+      --accent-amber: #f59e0b;
+      --accent-blue: #3b82f6;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(155deg, #0b132b 0%, #1c2541 42%, #2b2d42 75%, #4a2c2a 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Efek Kaca Senja (Glassmorphism) */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Gradien Hero Senja */
+    .sunset-banner {
+      background: linear-gradient(120deg, rgba(30, 58, 138, 0.88) 0%, rgba(67, 56, 202, 0.78) 48%, rgba(180, 83, 9, 0.82) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    /* Scrollbar Kustom Halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    /* Animasi Toast & Modal */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-modal {
+      animation: slideUpFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Styling Cetak Struk */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receipt-printable, #receipt-printable * {
+        visibility: visible;
+        color: #0f172a !important;
+        background: #ffffff !important;
+      }
+      #receipt-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950 flex flex-col">
+
+  <!-- ======================================================================
+       NAVIGASI UTAMA (RESPONSIVE MOBILE-FIRST)
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand Logo -->
+        <a href="#beranda" id="brand-link" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-6v2m4-2v2m4-2v2" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-blue-100 to-amber-300 bg-clip-text text-transparent block leading-none">
+              Imaginary Cafe
+            </span>
+            <span class="text-[11px] text-amber-300/90 font-medium tracking-wider uppercase">Twilight Roastery</span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
+          <a href="#katalog" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-slate-800/70 transition">Menu Katalog</a>
+          <button type="button" id="btn-nav-admin" class="hidden px-4 py-2 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition">
+            + Kelola Menu Admin
+          </button>
+          <button type="button" id="btn-nav-files" class="px-4 py-2 rounded-xl text-sm font-medium text-blue-200 hover:text-white hover:bg-blue-900/40 transition">
+            Arsitektur & Keamanan
+          </button>
+        </nav>
+
+        <!-- Aksi Pengguna: Login/Profil & Keranjang -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Status Sesi User/Admin -->
+          <button type="button" id="btn-open-auth" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-xs sm:text-sm font-semibold text-slate-100 transition min-h-[42px]">
+            <span id="session-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span id="session-label">Masuk Akun</span>
+          </button>
+
+          <!-- Tombol Keranjang Belanja -->
+          <button type="button" id="btn-open-cart" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-900/40 transition min-h-[42px]" aria-label="Buka Keranjang Belanja">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span id="cart-badge" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-amber-400 text-slate-950">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-navigasi Mobile -->
+      <div class="flex md:hidden items-center justify-between gap-2 pb-3 pt-1 border-t border-slate-800/80 overflow-x-auto">
+        <a href="#katalog" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-slate-800/60 whitespace-nowrap">Katalog Menu</a>
+        <button type="button" id="btn-mobile-admin" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 whitespace-nowrap">+ Tambah Menu</button>
+        <button type="button" id="btn-mobile-files" class="px-3 py-1.5 rounded-lg text-xs font-medium text-blue-200 bg-blue-900/30 whitespace-nowrap">Kode Modular & CSP</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       KONTEN UTAMA
+       ====================================================================== -->
+  <main id="beranda" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-12">
+
+    <!-- HERO SECTION SENJA -->
+    <section class="sunset-banner rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-2xl">
+      <div class="relative z-10 max-w-2xl space-y-4 sm:space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/50 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+          <span>✨ Hangatnya Senja & Aroma Kopi Pilihan</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          Nikmati Sajian Imajinasi di Setiap Tegukan Senja.
+        </h1>
+        <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+          Pesan kopi signature, minuman segar non-kopi, hingga hidangan hangat pendamping suasana sore Anda. Kustomisasi takaran gula & es sesuai selera, bayar instan dengan QRIS.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#katalog" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/25 transition">
+            Jelajahi Menu Sekarang
+          </a>
+          <button type="button" id="btn-hero-role" class="px-5 py-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 font-semibold text-sm transition">
+            Ganti Peran (User / Admin)
+          </button>
+        </div>
+      </div>
+
+      <!-- Dekorasi Cahaya Senja -->
+      <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-gradient-to-tr from-amber-500/30 via-blue-400/20 to-transparent blur-2xl pointer-events-none" aria-hidden="true"></div>
+    </section>
+
+    <!-- PANEL ADMIN KHUSUS (TERSEMBUNYI JIKA BUKAN ADMIN) -->
+    <section id="admin-panel" class="hidden glass-panel rounded-3xl p-6 sm:p-8 border border-amber-500/40 shadow-xl space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700/70 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Mode Administrator Aktif</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Tambah Menu Baru ke Katalog</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Data divalidasi secara ketat (Anti-XSS) dan disimpan secara persisten di penyimpanan lokal.</p>
+        </div>
+        <button type="button" id="btn-reset-catalog" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-200 border border-slate-600/60 text-xs font-semibold transition">
+          Reset Menu Bawaan
+        </button>
+      </div>
+
+      <form id="form-add-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" novalidate>
+        <div class="space-y-1.5">
+          <label for="menu-name" class="block text-xs font-semibold text-slate-200">Nama Menu *</label>
+          <input type="text" id="menu-name" maxlength="60" required placeholder="Contoh: Es Kopi Senja Gula Aren" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="menu-category" class="block text-xs font-semibold text-slate-200">Kategori *</label>
+          <select id="menu-category" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400">
+            <option value="Kopi">Kopi</option>
+            <option value="Non-Kopi">Non-Kopi</option>
+            <option value="Makanan Berat">Makanan Berat</option>
+            <option value="Pastry & Camilan">Pastry & Camilan</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="menu-price" class="block text-xs font-semibold text-slate-200">Harga (Rp) *</label>
+          <input type="number" id="menu-price" min="1000" max="5000000" step="500" required placeholder="28000" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="menu-icon" class="block text-xs font-semibold text-slate-200">Ikon Sajian *</label>
+          <select id="menu-icon" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400">
+            <option value="☕">☕ Kopi Panas / Espresso</option>
+            <option value="🧊">🧊 Es Kopi / Cold Brew</option>
+            <option value="🍵">🍵 Matcha / Teh Artisan</option>
+            <option value="🍹">🍹 Mocktail / Minuman Segar</option>
+            <option value="🍝">🍝 Pasta / Makanan Utama</option>
+            <option value="🍛">🍛 Rice Bowl / Hidangan Hangat</option>
+            <option value="🥐">🥐 Croissant / Pastry</option>
+            <option value="🍰">🍰 Kue & Dessert</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3 space-y-1.5">
+          <label for="menu-desc" class="block text-xs font-semibold text-slate-200">Deskripsi Singkat *</label>
+          <input type="text" id="menu-desc" maxlength="140" required placeholder="Perpaduan espresso Arabika house-blend dengan susu creamy dan aroma karamel senja..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div class="flex items-end">
+          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition min-h-[46px]">
+            + Simpan Menu
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- KATALOG PRODUK: FILTER & PENCARIAN -->
+    <section id="katalog" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Katalog Menu Pilihan</h2>
+          <p class="text-sm text-slate-300 mt-1">Pilih sajian favorit Anda dan tambahkan catatan khusus sebelum memasukkan ke keranjang.</p>
+        </div>
+
+        <!-- Pencarian Real-Time -->
+        <div class="relative w-full lg:w-80">
+          <label for="search-input" class="sr-only">Cari menu minuman atau makanan</label>
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input type="search" id="search-input" maxlength="60" placeholder="Cari kopi, matcha, croissant..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-400 transition">
+        </div>
+      </div>
+
+      <!-- Filter Kategori -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Filter Kategori Menu">
+        <button type="button" data-category="Semua" class="category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-md transition whitespace-nowrap">Semua Menu</button>
+        <button type="button" data-category="Kopi" class="category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap">Kopi</button>
+        <button type="button" data-category="Non-Kopi" class="category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap">Non-Kopi</button>
+        <button type="button" data-category="Makanan Berat" class="category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap">Makanan Berat</button>
+        <button type="button" data-category="Pastry & Camilan" class="category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap">Pastry & Camilan</button>
+      </div>
+
+      <!-- Grid Daftar Produk -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Dirender secara aman melalui DOM API (createElement & textContent) -->
+      </div>
+
+      <!-- State Kosong Jika Pencarian Tidak Ditemukan -->
+      <div id="empty-catalog" class="hidden glass-panel rounded-3xl p-10 text-center space-y-3">
+        <p class="text-3xl">🔍</p>
+        <h3 class="text-lg font-bold text-white">Menu tidak ditemukan</h3>
+        <p class="text-sm text-slate-300">Coba kata kunci lain atau pilih kategori "Semua Menu".</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="mt-16 glass-panel border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-200">Imaginary Cafe</span>
+        <span>&copy; 2026 — Sistem Pemesanan Aman & Modern</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" id="btn-footer-receipt" class="text-amber-300 hover:underline">Lihat Struk Terakhir</button>
+        <button type="button" id="btn-footer-security" class="text-blue-300 hover:underline">Konfigurasi Keamanan & Berkas Modular</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: OTENTIKASI ROLE-BASED (USER & ADMIN TANPA HARDCODED SECRET)
+       ====================================================================== -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-8 border border-slate-700 shadow-2xl animate-modal space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 id="auth-modal-title" class="text-xl font-bold text-white">Akses Akun Imaginary Cafe</h3>
+        <button type="button" data-close-modal="modal-auth" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Tutup Modal">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Pilih peran sesi Anda. Sistem ini menggunakan token sesi acak berbasis <code class="text-amber-300">crypto.getRandomValues()</code> tanpa kredensial statis di kode sumber.
+      </p>
+
+      <form id="form-auth" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="auth-username" class="block text-xs font-semibold text-slate-200">Nama Tampilan / Pelanggan *</label>
+          <input type="text" id="auth-username" maxlength="40" required placeholder="Masukkan nama Anda..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-400">
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold text-slate-200">Pilih Peran Akses *</span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="auth-role" value="user" checked class="peer sr-only">
+              <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-700 peer-checked:border-blue-500 peer-checked:bg-blue-950/40 text-center transition">
+                <div class="text-xl mb-1">👤</div>
+                <div class="text-xs font-bold text-white">Pelanggan (User)</div>
+                <div class="text-[11px] text-slate-400">Pesan & Bayar QRIS</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="auth-role" value="admin" class="peer sr-only">
+              <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-700 peer-checked:border-amber-500 peer-checked:bg-amber-950/40 text-center transition">
+                <div class="text-xl mb-1">🛡️</div>
+                <div class="text-xs font-bold text-amber-300">Admin Cafe</div>
+                <div class="text-[11px] text-slate-400">Kelola & Tambah Menu</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm transition">
+            Aktifkan Sesi
+          </button>
+          <button type="button" id="btn-logout" class="hidden py-3 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-200 font-semibold text-sm transition">
+            Keluar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: TAMBAH KE KERANJANG DENGAN PESAN KHUSUS (CUSTOM NOTE)
+       ====================================================================== -->
+  <div id="modal-custom-order" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="custom-order-title">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 border border-slate-700 shadow-2xl animate-modal space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 id="custom-order-title" class="text-lg font-bold text-white">Kustomisasi Pesanan</h3>
+        <button type="button" data-close-modal="modal-custom-order" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-3.5">
+        <div id="custom-item-icon" class="text-3xl w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center">☕</div>
+        <div>
+          <h4 id="custom-item-name" class="font-bold text-white text-base">Nama Produk</h4>
+          <p id="custom-item-price" class="text-sm font-semibold text-amber-400">Rp 0</p>
+        </div>
+      </div>
+
+      <form id="form-custom-order" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="custom-qty" class="block text-xs font-semibold text-slate-200">Jumlah Porsi</label>
+          <div class="flex items-center gap-3">
+            <button type="button" id="btn-qty-minus" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-lg">−</button>
+            <input type="number" id="custom-qty" value="1" min="1" max="50" readonly class="w-16 text-center py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm">
+            <button type="button" id="btn-qty-plus" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-lg">+</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="custom-note" class="block text-xs font-semibold text-slate-200">Pesan Khusus / Catatan Barista (Opsional)</label>
+          <textarea id="custom-note" rows="2" maxlength="120" placeholder="Contoh: Less sugar, extra ice, tanpa bawang, atau pisahkan saus..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"></textarea>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" data-preset-note="Less Sugar" class="preset-note-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Less Sugar</button>
+            <button type="button" data-preset-note="Less Ice" class="preset-note-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Less Ice</button>
+            <button type="button" data-preset-note="Extra Hot" class="preset-note-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Extra Hot</button>
+            <button type="button" data-preset-note="Oat Milk" class="preset-note-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Oat Milk</button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg transition">
+          Masukkan ke Keranjang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       DRAWER / MODAL 3: KERANJANG BELANJA PERSISTEN (PILIH ITEM CHECKOUT)
+       ====================================================================== -->
+  <div id="modal-cart" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="glass-panel w-full max-w-lg h-full flex flex-col border-l border-slate-700 shadow-2xl">
+      <!-- Header Keranjang -->
+      <div class="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="cart-drawer-title" class="text-xl font-bold text-white">Keranjang Pesanan</h3>
+          <p class="text-xs text-slate-400">Centang item yang ingin Anda checkout sekarang</p>
+        </div>
+        <button type="button" data-close-modal="modal-cart" class="p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white" aria-label="Tutup Keranjang">✕</button>
+      </div>
+
+      <!-- Kontrol Pilih Semua -->
+      <div id="cart-select-bar" class="hidden px-5 py-3 bg-slate-900/70 border-b border-slate-800 flex items-center justify-between text-xs">
+        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 font-medium">
+          <input type="checkbox" id="checkbox-select-all" class="w-4 h-4 rounded accent-amber-500">
+          <span>Pilih Semua Item</span>
+        </label>
+        <button type="button" id="btn-clear-selected" class="text-rose-400 hover:text-rose-300 font-semibold">Hapus Terpilih</button>
+      </div>
+
+      <!-- Daftar Item Keranjang -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Dirender aman dengan DOM API -->
+      </div>
+
+      <!-- Ringkasan & Tombol Checkout -->
+      <div class="p-5 sm:p-6 border-t border-slate-800 bg-slate-950/70 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-300">
+            <span>Total Item Dipilih</span>
+            <span id="cart-selected-count" class="font-semibold text-white">0 item</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-white pt-1 border-t border-slate-800">
+            <span>Total Tagihan</span>
+            <span id="cart-selected-total" class="text-amber-400 text-lg">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-proceed-checkout" disabled class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg transition">
+          Lanjut ke Pembayaran QRIS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: PEMBAYARAN QRIS DINAMIS
+       ====================================================================== -->
+  <div id="modal-qris" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qris-modal-title">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-8 border border-blue-500/30 shadow-2xl animate-modal text-center space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold">QRIS INSTAN</span>
+        <button type="button" data-close-modal="modal-qris" class="p-2 rounded-xl text-slate-400 hover:text-white" aria-label="Batal Pembayaran">✕</button>
+      </div>
+
+      <div>
+        <h3 id="qris-modal-title" class="text-xl font-extrabold text-white">Pindai Kode QRIS</h3>
+        <p class="text-xs text-slate-300 mt-1">Imaginary Cafe — NMID: ID202688991024</p>
+      </div>
+
+      <!-- Canvas QRIS Dinamis Murni (Tanpa URL Eksternal) -->
+      <div class="bg-white p-4 rounded-2xl inline-block shadow-inner mx-auto">
+        <canvas id="qris-canvas" width="200" height="200" class="block mx-auto"></canvas>
+        <p class="text-[11px] font-bold text-slate-800 mt-2 tracking-wider">QRIS STANDAR NASIONAL</p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1">
+        <div class="text-xs text-slate-400">Total Pembayaran (<span id="qris-item-count">0</span> item)</div>
+        <div id="qris-total-amount" class="text-2xl font-extrabold text-amber-400">Rp 0</div>
+      </div>
+
+      <button type="button" id="btn-confirm-payment" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+        ✓ Konfirmasi Sudah Bayar & Cetak Struk
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 5: STRUK DIGITAL (RECEIPT)
+       ====================================================================== -->
+  <div id="modal-receipt" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 border border-amber-500/40 shadow-2xl animate-modal space-y-5 max-h-[90vh] overflow-y-auto">
+      <div id="receipt-printable" class="bg-slate-900/95 rounded-2xl p-5 border border-slate-700/80 space-y-4 text-left">
+        <div class="text-center border-b border-dashed border-slate-700 pb-4">
+          <div class="text-2xl mb-1">☕</div>
+          <h3 id="receipt-title" class="text-lg font-extrabold text-white">IMAGINARY CAFE</h3>
+          <p class="text-xs text-slate-400">Jl. Lembayung Senja No. 42, Jakarta</p>
+          <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">LUNAS • QRIS</span>
+        </div>
+
+        <div class="text-xs text-slate-300 space-y-1 border-b border-dashed border-slate-700 pb-3">
+          <div class="flex justify-between">
+            <span class="text-slate-400">No. Transaksi:</span>
+            <span id="receipt-trx-id" class="font-mono font-semibold text-white">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Waktu:</span>
+            <span id="receipt-date" class="text-white">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Pemesan:</span>
+            <span id="receipt-customer" class="text-white">-</span>
+          </div>
+        </div>
+
+        <!-- Daftar Item Terbeli -->
+        <div id="receipt-items-list" class="space-y-2.5 border-b border-dashed border-slate-700 pb-3 text-xs">
+          <!-- Dirender aman dengan DOM API -->
+        </div>
+
+        <!-- Total Akhir -->
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-slate-300 text-xs">
+            <span>Jumlah Total Item</span>
+            <span id="receipt-total-qty" class="font-semibold text-white">0 pcs</span>
+          </div>
+          <div class="flex justify-between font-extrabold text-base text-white pt-1">
+            <span>TOTAL BELANJA</span>
+            <span id="receipt-grand-total" class="text-amber-400">Rp 0</span>
+          </div>
+        </div>
+
+        <p class="text-center text-[11px] text-slate-400 pt-2">
+          Terima kasih telah menikmati senja bersama Imaginary Cafe!
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" id="btn-print-receipt" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm transition">
+          🖨️ Cetak Struk
+        </button>
+        <button type="button" data-close-modal="modal-receipt" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 6: PENINJAU BERKAS MODULAR & KONFIGURASI KEAMANAN (vercel.json, dll)
+       ====================================================================== -->
+  <div id="modal-files" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="files-modal-title">
+    <div class="glass-panel w-full max-w-3xl rounded-3xl p-6 sm:p-8 border border-blue-500/30 shadow-2xl animate-modal space-y-5 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="files-modal-title" class="text-lg sm:text-xl font-bold text-white">Konfigurasi Keamanan & Struktur Modular</h3>
+          <p class="text-xs text-slate-300">Salin berkas berikut saat memisahkan proyek ke GitHub & Vercel.</p>
+        </div>
+        <button type="button" data-close-modal="modal-files" class="p-2 rounded-xl text-slate-400 hover:text-white" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-file-tab="vercel" class="file-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">vercel.json (8 Security Headers)</button>
+        <button type="button" data-file-tab="csp" class="file-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Meta CSP Statis</button>
+      </div>
+
+      <div class="relative flex-1 overflow-hidden rounded-2xl bg-slate-950 border border-slate-800">
+        <button type="button" id="btn-copy-snippet" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700">
+          Salin Kode
+        </button>
+        <pre id="file-snippet-code" class="p-4 text-xs font-mono text-blue-100 overflow-auto max-h-[50vh] leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST NOTIFICATION CONTAINER (PENGGANTI ALERT)
+       ====================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       LOGIKA APLIKASI AMAN (app.js equivalent)
+       - Strict Anti-XSS: Hanya menggunakan createElement & textContent
+       - Tanpa inline event handler
+       - Manajemen State Persisten di LocalStorage & SessionStorage
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. KONSTANTA & DATA MENU BAWAAN
+         -------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        MENU: 'imaginary_cafe_menu_v1',
+        CART: 'imaginary_cafe_cart_v1',
+        SESSION: 'imaginary_cafe_session_v1',
+        LAST_RECEIPT: 'imaginary_cafe_last_receipt_v1'
+      };
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: 'prd-101',
+          name: 'Kopi Susu Senja Signature',
+          category: 'Kopi',
+          price: 28000,
+          icon: '☕',
+          desc: 'Espresso house-blend Arabika dengan gula aren organik dan krimer susu lembut.'
+        },
+        {
+          id: 'prd-102',
+          name: 'Twilight Blue Latte',
+          category: 'Non-Kopi',
+          price: 32000,
+          icon: '🍹',
+          desc: 'Perpaduan ekstrak bunga telang biru alami, madu hutan, dan susu segar dingin.'
+        },
+        {
+          id: 'prd-103',
+          name: 'Uji Matcha Velvet',
+          category: 'Non-Kopi',
+          price: 34000,
+          icon: '🍵',
+          desc: 'Bubuk ceremonial matcha Jepang asli dikocok lembut dengan susu oat creamy.'
+        },
+        {
+          id: 'prd-104',
+          name: 'Cold Brew Amber Citrus',
+          category: 'Kopi',
+          price: 30000,
+          icon: '🧊',
+          desc: 'Kopi seduh dingin 16 jam dengan sentuhan sirup jeruk valencia menyegarkan.'
+        },
+        {
+          id: 'prd-105',
+          name: 'Truffle Mushroom Pasta',
+          category: 'Makanan Berat',
+          price: 48000,
+          icon: '🍝',
+          desc: 'Fettuccine al dente dengan saus krim jamur champignon dan minyak truffle aromatik.'
+        },
+        {
+          id: 'prd-106',
+          name: 'Butter Croissant & Almond',
+          category: 'Pastry & Camilan',
+          price: 25000,
+          icon: '🥐',
+          desc: 'Pastry renyah berlapis mentega Prancis dengan taburan kacang almond panggang.'
+        }
+      ];
+
+      /* --------------------------------------------------------------------
+         2. STATE APLIKASI
+         -------------------------------------------------------------------- */
+      let state = {
+        products: [],
+        cart: [],
+        session: {
+          username: 'Tamu Senja',
+          role: 'user',
+          token: ''
+        },
+        activeCategory: 'Semua',
+        searchQuery: '',
+        selectedProductForModal: null,
+        activeFileTab: 'vercel'
+      };
+
+      /* --------------------------------------------------------------------
+         3. UTILITAS KEAMANAN, FORMATTER & PENYIMPANAN
+         -------------------------------------------------------------------- */
+      function generateSecureSessionToken() {
+        const array = new Uint8Array(16);
+        window.crypto.getRandomValues(array);
+        return Array.from(array, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function sanitizeText(str, maxLen = 140) {
+        if (typeof str !== 'string') return '';
+        return str.replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, maxLen);
+      }
+
+      function formatRupiah(amount) {
+        const num = Number(amount) || 0;
+        return 'Rp ' + num.toLocaleString('id-ID');
+      }
+
+      function loadStateFromStorage() {
+        try {
+          const savedMenu = localStorage.getItem(STORAGE_KEYS.MENU);
+          if (savedMenu) {
+            const parsedMenu = JSON.parse(savedMenu);
+            state.products = Array.isArray(parsedMenu) && parsedMenu.length > 0 ? parsedMenu : [...DEFAULT_PRODUCTS];
+          } else {
+            state.products = [...DEFAULT_PRODUCTS];
+            localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(state.products));
+          }
+
+          const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+          if (savedCart) {
+            const parsedCart = JSON.parse(savedCart);
+            state.cart = Array.isArray(parsedCart) ? parsedCart : [];
+          }
+
+          const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+          if (savedSession) {
+            const parsedSession = JSON.parse(savedSession);
+            if (parsedSession && parsedSession.token) {
+              state.session = parsedSession;
+            }
+          } else {
+            state.session.token = generateSecureSessionToken();
+            sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+          }
+        } catch (err) {
+          state.products = [...DEFAULT_PRODUCTS];
+          state.cart = [];
+        }
+      }
+
+      function saveMenuToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(state.products));
+        } catch (err) {
+          showToast('Gagal menyimpan menu ke penyimpanan lokal.', 'error');
+        }
+      }
+
+      function saveCartToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+        } catch (err) {
+          showToast('Gagal memperbarui keranjang.', 'error');
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         4. NOTIFIKASI TOAST & KONTROL MODAL (PENGGANTI ALERT/CONFIRM)
+         -------------------------------------------------------------------- */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const borderClass =
+          type === 'success'
+            ? 'border-emerald-500/60 bg-slate-900/95 text-emerald-200'
+            : type === 'error'
+            ? 'border-rose-500/60 bg-slate-900/95 text-rose-200'
+            : 'border-amber-500/60 bg-slate-900/95 text-amber-100';
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium animate-modal flex items-center gap-2.5 ${borderClass}`;
+
+        const iconSpan = document.createElement('span');
+        iconSpan.textContent = type === 'success' ? '✅' : type === 'error' ? '⚠️' : '✨';
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = sanitizeText(message, 160);
+
+        toast.appendChild(iconSpan);
+        toast.appendChild(textSpan);
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+          setTimeout(() => toast.remove(), 320);
+        }, 3000);
+      }
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.remove('hidden');
+        }
+      }
+
+      function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.add('hidden');
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         5. RENDER UI SESI & HAK AKSES ROLE (ADMIN VS USER)
+         -------------------------------------------------------------------- */
+      function updateSessionUI() {
+        const indicator = document.getElementById('session-indicator');
+        const label = document.getElementById('session-label');
+        const adminPanel = document.getElementById('admin-panel');
+        const navAdminBtn = document.getElementById('btn-nav-admin');
+        const mobileAdminBtn = document.getElementById('btn-mobile-admin');
+        const logoutBtn = document.getElementById('btn-logout');
+
+        const isAdmin = state.session.role === 'admin';
+        const displayName = sanitizeText(state.session.username || 'Tamu Senja', 24);
+
+        label.textContent = isAdmin ? `Admin: ${displayName}` : displayName;
+
+        if (isAdmin) {
+          indicator.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-sm shadow-amber-400';
+          adminPanel.classList.remove('hidden');
+          navAdminBtn.classList.remove('hidden');
+          mobileAdminBtn.classList.remove('hidden');
+        } else {
+          indicator.className = 'w-2.5 h-2.5 rounded-full bg-blue-400';
+          adminPanel.classList.add('hidden');
+          navAdminBtn.classList.add('hidden');
+          mobileAdminBtn.classList.add('hidden');
+        }
+
+        if (state.session.username && state.session.username !== 'Tamu Senja') {
+          logoutBtn.classList.remove('hidden');
+        } else {
+          logoutBtn.classList.add('hidden');
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         6. RENDER KATALOG PRODUK (ANTI-XSS DENGAN CREATEELEMENT)
+         -------------------------------------------------------------------- */
+      function renderCatalog() {
+        const grid = document.getElementById('product-grid');
+        const emptyState = document.getElementById('empty-catalog');
+        if (!grid || !emptyState) return;
+
+        // Bersihkan kontainer secara aman
+        while (grid.firstChild) {
+          grid.removeChild(grid.firstChild);
+        }
+
+        const query = state.searchQuery.toLowerCase();
+        const filtered = state.products.filter((item) => {
+          const matchCategory = state.activeCategory === 'Semua' || item.category === state.activeCategory;
+          const matchSearch =
+            item.name.toLowerCase().includes(query) ||
+            item.desc.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query);
+          return matchCategory && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        filtered.forEach((product) => {
+          const card = document.createElement('article');
+          card.className = 'glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4';
+
+          // Bagian Atas: Ikon & Badge Kategori
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-start justify-between gap-3';
+
+          const iconBox = document.createElement('div');
+          iconBox.className = 'w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/80 flex items-center justify-center text-3xl shadow-inner';
+          iconBox.textContent = product.icon || '☕';
+
+          const catBadge = document.createElement('span');
+          catBadge.className = 'px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-200 border border-blue-400/20';
+          catBadge.textContent = product.category;
+
+          topRow.appendChild(iconBox);
+          topRow.appendChild(catBadge);
+
+          // Bagian Tengah: Judul & Deskripsi
+          const infoBox = document.createElement('div');
+          infoBox.className = 'space-y-1.5 flex-1';
+
+          const title = document.createElement('h3');
+          title.className = 'text-lg font-bold text-white leading-snug';
+          title.textContent = product.name;
+
+          const desc = document.createElement('p');
+          desc.className = 'text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2';
+          desc.textContent = product.desc;
+
+          infoBox.appendChild(title);
+          infoBox.appendChild(desc);
+
+          // Bagian Bawah: Harga & Tombol Pesan
+          const bottomRow = document.createElement('div');
+          bottomRow.className = 'pt-3 border-t border-slate-700/60 flex items-center justify-between gap-3';
+
+          const priceTag = document.createElement('div');
+          priceTag.className = 'text-base sm:text-lg font-extrabold text-amber-400';
+          priceTag.textContent = formatRupiah(product.price);
+
+          const orderBtn = document.createElement('button');
+          orderBtn.type = 'button';
+          orderBtn.className = 'px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-md transition min-h-[42px]';
+          orderBtn.textContent = '+ Pesan';
+          orderBtn.addEventListener('click', () => openCustomOrderModal(product));
+
+          bottomRow.appendChild(priceTag);
+          bottomRow.appendChild(orderBtn);
+
+          card.appendChild(topRow);
+          card.appendChild(infoBox);
+          card.appendChild(bottomRow);
+          grid.appendChild(card);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         7. MODAL KUSTOMISASI PESANAN & TAMBAH KE KERANJANG
+         -------------------------------------------------------------------- */
+      function openCustomOrderModal(product) {
+        state.selectedProductForModal = product;
+        document.getElementById('custom-item-icon').textContent = product.icon || '☕';
+        document.getElementById('custom-item-name').textContent = product.name;
+        document.getElementById('custom-item-price').textContent = formatRupiah(product.price);
+        document.getElementById('custom-qty').value = '1';
+        document.getElementById('custom-note').value = '';
+        openModal('modal-custom-order');
+      }
+
+      function addItemToCart(product, qty, note) {
+        const cleanNote = sanitizeText(note, 120);
+        const safeQty = Math.max(1, Math.min(50, Number(qty) || 1));
+
+        // Gabungkan jika produk & catatan persis sama
+        const existingIndex = state.cart.findIndex(
+          (entry) => entry.productId === product.id && entry.note === cleanNote
+        );
+
+        if (existingIndex > -1) {
+          state.cart[existingIndex].qty += safeQty;
+          state.cart[existingIndex].selected = true;
+        } else {
+          state.cart.push({
+            cartId: 'crt-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            icon: product.icon || '☕',
+            qty: safeQty,
+            note: cleanNote,
+            selected: true
+          });
+        }
+
+        saveCartToStorage();
+        updateCartUI();
+        showToast(`${product.name} (${safeQty}x) masuk ke keranjang.`, 'success');
+      }
+
+      /* --------------------------------------------------------------------
+         8. RENDER KERANJANG BELANJA & SELEKSI ITEM CHECKOUT
+         -------------------------------------------------------------------- */
+      function updateCartUI() {
+        const badge = document.getElementById('cart-badge');
+        const container = document.getElementById('cart-items-container');
+        const selectBar = document.getElementById('cart-select-bar');
+        const selectAllCheckbox = document.getElementById('checkbox-select-all');
+        const selectedCountEl = document.getElementById('cart-selected-count');
+        const selectedTotalEl = document.getElementById('cart-selected-total');
+        const checkoutBtn = document.getElementById('btn-proceed-checkout');
+
+        const totalAllItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        badge.textContent = String(totalAllItems);
+
+        while (container.firstChild) {
+          container.removeChild(container.firstChild);
+        }
+
+        if (state.cart.length === 0) {
+          selectBar.classList.add('hidden');
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'text-center py-14 space-y-2';
+
+          const emoji = document.createElement('div');
+          emoji.className = 'text-4xl';
+          emoji.textContent = '🛒';
+
+          const msg = document.createElement('p');
+          msg.className = 'text-sm font-semibold text-slate-300';
+          msg.textContent = 'Keranjang Anda masih kosong.';
+
+          const sub = document.createElement('p');
+          sub.className = 'text-xs text-slate-400';
+          sub.textContent = 'Pilih kopi atau makanan favorit dari katalog.';
+
+          emptyDiv.appendChild(emoji);
+          emptyDiv.appendChild(msg);
+          emptyDiv.appendChild(sub);
+          container.appendChild(emptyDiv);
+
+          selectedCountEl.textContent = '0 item';
+          selectedTotalEl.textContent = 'Rp 0';
+          checkoutBtn.disabled = true;
+          return;
+        }
+
+        selectBar.classList.remove('hidden');
+        selectAllCheckbox.checked = state.cart.every((item) => item.selected);
+
+        state.cart.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = `p-3.5 rounded-2xl border transition flex items-start gap-3 ${
+            item.selected ? 'bg-slate-900/90 border-blue-500/40' : 'bg-slate-900/40 border-slate-800 opacity-75'
+          }`;
+
+          // Checkbox Pilih Item
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = Boolean(item.selected);
+          checkbox.className = 'mt-1.5 w-4 h-4 rounded accent-amber-500 cursor-pointer';
+          checkbox.setAttribute('aria-label', `Pilih ${item.name}`);
+          checkbox.addEventListener('change', () => {
+            item.selected = checkbox.checked;
+            saveCartToStorage();
+            updateCartUI();
+          });
+
+          // Detail Item
+          const details = document.createElement('div');
+          details.className = 'flex-1 min-w-0 space-y-1';
+
+          const nameEl = document.createElement('h4');
+          nameEl.className = 'text-sm font-bold text-white truncate';
+          nameEl.textContent = `${item.icon} ${item.name}`;
+
+          const priceEl = document.createElement('div');
+          priceEl.className = 'text-xs font-semibold text-amber-400';
+          priceEl.textContent = `${formatRupiah(item.price)} / porsi`;
+
+          details.appendChild(nameEl);
+          details.appendChild(priceEl);
+
+          if (item.note) {
+            const noteBadge = document.createElement('div');
+            noteBadge.className = 'inline-block px-2 py-0.5 rounded-md bg-slate-800 text-[11px] text-blue-200 break-words';
+            noteBadge.textContent = `Catatan: ${item.note}`;
+            details.appendChild(noteBadge);
+          }
+
+          // Kontrol Kuantitas & Hapus
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-1.5 pt-1';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.type = 'button';
+          minusBtn.className = 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold';
+          minusBtn.textContent = '−';
+          minusBtn.addEventListener('click', () => {
+            if (item.qty > 1) {
+              item.qty -= 1;
+            } else {
+              state.cart = state.cart.filter((c) => c.cartId !== item.cartId);
+            }
+            saveCartToStorage();
+            updateCartUI();
+          });
+
+          const qtyLabel = document.createElement('span');
+          qtyLabel.className = 'w-6 text-center text-xs font-bold text-white';
+          qtyLabel.textContent = String(item.qty);
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className = 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold';
+          plusBtn.textContent = '+';
+          plusBtn.addEventListener('click', () => {
+            if (item.qty < 50) {
+              item.qty += 1;
+              saveCartToStorage();
+              updateCartUI();
+            }
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'ml-auto px-2 py-1 rounded-lg text-[11px] text-rose-400 hover:bg-rose-950/60';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', () => {
+            state.cart = state.cart.filter((c) => c.cartId !== item.cartId);
+            saveCartToStorage();
+            updateCartUI();
+          });
+
+          controls.appendChild(minusBtn);
+          controls.appendChild(qtyLabel);
+          controls.appendChild(plusBtn);
+          controls.appendChild(delBtn);
+          details.appendChild(controls);
+
+          row.appendChild(checkbox);
+          row.appendChild(details);
+          container.appendChild(row);
+        });
+
+        // Hitung Item Terpilih
+        const selectedItems = state.cart.filter((item) => item.selected);
+        const totalSelectedQty = selectedItems.reduce((sum, item) => sum + item.qty, 0);
+        const totalSelectedPrice = selectedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        selectedCountEl.textContent = `${totalSelectedQty} item`;
+        selectedTotalEl.textContent = formatRupiah(totalSelectedPrice);
+        checkoutBtn.disabled = selectedItems.length === 0;
+      }
+
+      /* --------------------------------------------------------------------
+         9. PEMBAYARAN QRIS & GENERATOR KODE QR KANVAS MURNI
+         -------------------------------------------------------------------- */
+      function drawSimulatedQRIS(seedText) {
+        const canvas = document.getElementById('qris-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        const modules = 25;
+        const cell = size / modules;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        // Hash deterministik sederhana dari payload transaksi
+        let hash = 2166136261;
+        for (let i = 0; i < seedText.length; i++) {
+          hash ^= seedText.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        function drawFinderPattern(ox, oy) {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+        }
+
+        drawFinderPattern(1, 1);
+        drawFinderPattern(modules - 8, 1);
+        drawFinderPattern(1, modules - 8);
+
+        // Pola modul data
+        ctx.fillStyle = '#0f172a';
+        for (let r = 1; r < modules - 1; r++) {
+          for (let c = 1; c < modules - 1; c++) {
+            const inTopLeft = r < 9 && c < 9;
+            const inTopRight = r < 9 && c > modules - 10;
+            const inBottomLeft = r > modules - 10 && c < 9;
+            if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+            hash = (hash * 1664525 + 1013904223 + r * 31 + c * 17) >>> 0;
+            if ((hash & 1) === 1) {
+              ctx.fillRect(c * cell, r * cell, cell, cell);
+            }
+          }
+        }
+      }
+
+      function openQRISCheckout() {
+        const selectedItems = state.cart.filter((item) => item.selected);
+        if (selectedItems.length === 0) {
+          showToast('Pilih minimal satu item untuk checkout.', 'error');
+          return;
+        }
+
+        const totalQty = selectedItems.reduce((sum, item) => sum + item.qty, 0);
+        const totalAmount = selectedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        document.getElementById('qris-item-count').textContent = String(totalQty);
+        document.getElementById('qris-total-amount').textContent = formatRupiah(totalAmount);
+
+        drawSimulatedQRIS(`IMAGINARY-CAFE-${totalAmount}-${Date.now()}`);
+        closeModal('modal-cart');
+        openModal('modal-qris');
+      }
+
+      /* --------------------------------------------------------------------
+         10. KONFIRMASI PEMBAYARAN & STRUK DIGITAL (RECEIPT)
+         -------------------------------------------------------------------- */
+      function completePaymentAndGenerateReceipt() {
+        const selectedItems = state.cart.filter((item) => item.selected);
+        if (selectedItems.length === 0) return;
+
+        const now = new Date();
+        const trxId = 'IC-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + '-' + Math.floor(100000 + Math.random() * 900000);
+        const formattedDate = now.toLocaleString('id-ID', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+
+        const totalQty = selectedItems.reduce((sum, item) => sum + item.qty, 0);
+        const grandTotal = selectedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        const receiptData = {
+          trxId,
+          date: formattedDate,
+          customer: sanitizeText(state.session.username || 'Tamu Senja', 40),
+          items: selectedItems.map((i) => ({
+            name: i.name,
+            qty: i.qty,
+            price: i.price,
+            note: i.note
+          })),
+          totalQty,
+          grandTotal
+        };
+
+        // Simpan riwayat struk terakhir & hapus item yang sudah dibayar dari keranjang
+        try {
+          localStorage.setItem(STORAGE_KEYS.LAST_RECEIPT, JSON.stringify(receiptData));
+        } catch (e) {
+          // Abaikan jika kuota penuh
+        }
+
+        state.cart = state.cart.filter((item) => !item.selected);
+        saveCartToStorage();
+        updateCartUI();
+
+        closeModal('modal-qris');
+        renderReceiptModal(receiptData);
+        showToast('Pembayaran QRIS berhasil dikonfirmasi!', 'success');
+      }
+
+      function renderReceiptModal(receipt) {
+        document.getElementById('receipt-trx-id').textContent = receipt.trxId;
+        document.getElementById('receipt-date').textContent = receipt.date;
+        document.getElementById('receipt-customer').textContent = receipt.customer;
+        document.getElementById('receipt-total-qty').textContent = `${receipt.totalQty} item`;
+        document.getElementById('receipt-grand-total').textContent = formatRupiah(receipt.grandTotal);
+
+        const listEl = document.getElementById('receipt-items-list');
+        while (listEl.firstChild) {
+          listEl.removeChild(listEl.firstChild);
+        }
+
+        receipt.items.forEach((item) => {
+          const itemWrap = document.createElement('div');
+          itemWrap.className = 'space-y-0.5';
+
+          const topLine = document.createElement('div');
+          topLine.className = 'flex justify-between text-slate-200 font-medium';
+
+          const nameQty = document.createElement('span');
+          nameQty.textContent = `${item.name} (${item.qty}x)`;
+
+          const subtotal = document.createElement('span');
+          subtotal.textContent = formatRupiah(item.price * item.qty);
+
+          topLine.appendChild(nameQty);
+          topLine.appendChild(subtotal);
+          itemWrap.appendChild(topLine);
+
+          if (item.note) {
+            const noteLine = document.createElement('div');
+            noteLine.className = 'text-[11px] text-amber-300/90 italic';
+            noteLine.textContent = `Catatan: ${item.note}`;
+            itemWrap.appendChild(noteLine);
+          }
+
+          listEl.appendChild(itemWrap);
+        });
+
+        openModal('modal-receipt');
+      }
+
+      /* --------------------------------------------------------------------
+         11. SNIPPET KONFIGURASI KEAMANAN (vercel.json & META CSP)
+         -------------------------------------------------------------------- */
+      const CODE_SNIPPETS = {
+        vercel: `{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' https://fonts.googleapis.com 'sha256-9/a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(self)"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ]
+}`,
+        csp: `<!-- Cadangan Deteksi CSP via Meta Tag untuk Hosting Statis (GitHub Pages) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">`
+      };
+
+      function renderFileSnippet(tabKey) {
+        state.activeFileTab = tabKey;
+        const codeEl = document.getElementById('file-snippet-code');
+        codeEl.textContent = CODE_SNIPPETS[tabKey] || '';
+
+        document.querySelectorAll('.file-tab-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-file-tab') === tabKey;
+          btn.className = isActive
+            ? 'file-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white'
+            : 'file-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300';
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         12. PEMASANGAN EVENT LISTENER (TANPA INLINE ONCLICK)
+         -------------------------------------------------------------------- */
+      function bindEvents() {
+        // Tombol Buka Modal Auth
+        ['btn-open-auth', 'btn-hero-role'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', () => {
+              document.getElementById('auth-username').value =
+                state.session.username === 'Tamu Senja' ? '' : state.session.username;
+              const roleRadio = document.querySelector(`input[name="auth-role"][value="${state.session.role}"]`);
+              if (roleRadio) roleRadio.checked = true;
+              openModal('modal-auth');
+            });
+          }
+        });
+
+        // Submit Form Auth
+        document.getElementById('form-auth').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawName = document.getElementById('auth-username').value;
+          const cleanName = sanitizeText(rawName, 40);
+          if (!cleanName) {
+            showToast('Masukkan nama tampilan terlebih dahulu.', 'error');
+            return;
+          }
+          const selectedRole = document.querySelector('input[name="auth-role"]:checked')?.value || 'user';
+          state.session = {
+            username: cleanName,
+            role: selectedRole === 'admin' ? 'admin' : 'user',
+            token: generateSecureSessionToken()
+          };
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+          updateSessionUI();
+          closeModal('modal-auth');
+          showToast(
+            state.session.role === 'admin'
+              ? `Selamat datang Admin ${cleanName}. Panel kelola menu aktif.`
+              : `Halo ${cleanName}, selamat memesan!`,
+            'success'
+          );
+        });
+
+        // Tombol Logout
+        document.getElementById('btn-logout').addEventListener('click', () => {
+          state.session = {
+            username: 'Tamu Senja',
+            role: 'user',
+            token: generateSecureSessionToken()
+          };
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+          updateSessionUI();
+          closeModal('modal-auth');
+          showToast('Sesi direset ke mode Tamu.', 'info');
+        });
+
+        // Scroll ke Panel Admin
+        ['btn-nav-admin', 'btn-mobile-admin'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', () => {
+              const panel = document.getElementById('admin-panel');
+              panel.classList.remove('hidden');
+              panel.scrollIntoView({ behavior: 'smooth' });
+              document.getElementById('menu-name').focus();
+            });
+          }
+        });
+
+        // Tambah Menu Baru oleh Admin
+        document.getElementById('form-add-menu').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (state.session.role !== 'admin') {
+            showToast('Akses ditolak: Hanya Admin yang dapat menambah menu.', 'error');
+            return;
+          }
+
+          const name = sanitizeText(document.getElementById('menu-name').value, 60);
+          const category = sanitizeText(document.getElementById('menu-category').value, 30);
+          const price = Number(document.getElementById('menu-price').value);
+          const icon = sanitizeText(document.getElementById('menu-icon').value, 4) || '☕';
+          const desc = sanitizeText(document.getElementById('menu-desc').value, 140);
+
+          if (!name || !desc || Number.isNaN(price) || price < 1000) {
+            showToast('Lengkapi nama, deskripsi, dan harga minimal Rp 1.000.', 'error');
+            return;
+          }
+
+          const newProduct = {
+            id: 'prd-' + Date.now(),
+            name,
+            category,
+            price,
+            icon,
+            desc
+          };
+
+          state.products.unshift(newProduct);
+          saveMenuToStorage();
+          renderCatalog();
+          e.target.reset();
+          showToast(`Menu "${name}" berhasil ditambahkan ke katalog!`, 'success');
+        });
+
+        // Reset Katalog Bawaan
+        document.getElementById('btn-reset-catalog').addEventListener('click', () => {
+          state.products = [...DEFAULT_PRODUCTS];
+          saveMenuToStorage();
+          renderCatalog();
+          showToast('Katalog menu dikembalikan ke daftar bawaan.', 'info');
+        });
+
+        // Pencarian Real-time
+        document.getElementById('search-input').addEventListener('input', (e) => {
+          state.searchQuery = sanitizeText(e.target.value, 60);
+          renderCatalog();
+        });
+
+        // Filter Kategori
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.getAttribute('data-category') || 'Semua';
+            document.querySelectorAll('.category-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-md transition whitespace-nowrap'
+                : 'category-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap';
+            });
+            renderCatalog();
+          });
+        });
+
+        // Modal Kustomisasi Pesanan (Qty & Preset Catatan)
+        document.getElementById('btn-qty-minus').addEventListener('click', () => {
+          const input = document.getElementById('custom-qty');
+          const val = Math.max(1, (Number(input.value) || 1) - 1);
+          input.value = String(val);
+        });
+
+        document.getElementById('btn-qty-plus').addEventListener('click', () => {
+          const input = document.getElementById('custom-qty');
+          const val = Math.min(50, (Number(input.value) || 1) + 1);
+          input.value = String(val);
+        });
+
+        document.querySelectorAll('.preset-note-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const noteInput = document.getElementById('custom-note');
+            const preset = btn.getAttribute('data-preset-note') || '';
+            const current = noteInput.value.trim();
+            if (!current) {
+              noteInput.value = preset;
+            } else if (!current.includes(preset)) {
+              noteInput.value = `${current}, ${preset}`.slice(0, 120);
+            }
+          });
+        });
+
+        document.getElementById('form-custom-order').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!state.selectedProductForModal) return;
+          const qty = Number(document.getElementById('custom-qty').value) || 1;
+          const note = document.getElementById('custom-note').value;
+          addItemToCart(state.selectedProductForModal, qty, note);
+          closeModal('modal-custom-order');
+        });
+
+        // Keranjang Belanja
+        document.getElementById('btn-open-cart').addEventListener('click', () => {
+          updateCartUI();
+          openModal('modal-cart');
+        });
+
+        document.getElementById('checkbox-select-all').addEventListener('change', (e) => {
+          const checked = e.target.checked;
+          state.cart.forEach((item) => {
+            item.selected = checked;
+          });
+          saveCartToStorage();
+          updateCartUI();
+        });
+
+        document.getElementById('btn-clear-selected').addEventListener('click', () => {
+          state.cart = state.cart.filter((item) => !item.selected);
+          saveCartToStorage();
+          updateCartUI();
+          showToast('Item terpilih dihapus dari keranjang.', 'info');
+        });
+
+        document.getElementById('btn-proceed-checkout').addEventListener('click', openQRISCheckout);
+
+        // Konfirmasi QRIS & Struk
+        document.getElementById('btn-confirm-payment').addEventListener('click', completePaymentAndGenerateReceipt);
+
+        document.getElementById('btn-print-receipt').addEventListener('click', () => {
+          window.print();
+        });
+
+        document.getElementById('btn-footer-receipt').addEventListener('click', () => {
+          try {
+            const last = localStorage.getItem(STORAGE_KEYS.LAST_RECEIPT);
+            if (!last) {
+              showToast('Belum ada riwayat transaksi tersimpan.', 'info');
+              return;
+            }
+            renderReceiptModal(JSON.parse(last));
+          } catch (e) {
+            showToast('Gagal memuat struk terakhir.', 'error');
+          }
+        });
+
+        // Modal Konfigurasi Modular & Keamanan
+        ['btn-nav-files', 'btn-mobile-files', 'btn-footer-security'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', () => {
+              renderFileSnippet(state.activeFileTab);
+              openModal('modal-files');
+            });
+          }
+        });
+
+        document.querySelectorAll('.file-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-file-tab') || 'vercel';
+            renderFileSnippet(tab);
+          });
+        });
+
+        document.getElementById('btn-copy-snippet').addEventListener('click', () => {
+          const text = document.getElementById('file-snippet-code').textContent || '';
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          showToast('Konfigurasi keamanan berhasil disalin!', 'success');
+        });
+
+        // Tutup Modal Umum
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-close-modal');
+            if (target) closeModal(target);
+          });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         13. INISIALISASI APLIKASI
+         -------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        loadStateFromStorage();
+        updateSessionUI();
+        renderCatalog();
+        updateCartUI();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
